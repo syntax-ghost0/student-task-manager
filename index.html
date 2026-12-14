@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <title>Student Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="navbar-inner">
+      <a class="brand" href="#" aria-label="Student Task Manager home">
+        <span class="brand-icon" aria-hidden="true">&#10003;</span>
+        <span>Student Task Manager</span>
+      </a>
+      <span class="navbar-note">Responsive Web Design · Lab 2</span>
+    </div>
+  </nav>
+
+  <main class="page-content">
+    <section class="hero-section" aria-label="Welcome and weekly progress">
+      <div class="hero-copy">
+        <p class="eyebrow">KEEP YOUR SEMESTER MOVING</p>
+        <h1>Plan less.<br><span>Finish more.</span></h1>
+        <p class="hero-subtitle">Organize your daily assignments, lab reports, and study goals in one simple place.</p>
+      </div>
+      <section class="progress-card" aria-labelledby="weekly-progress-title">
+        <div class="progress-card-heading">
+          <h2 id="weekly-progress-title">Weekly progress</h2>
+          <strong id="progress-percent">33%</strong>
+        </div>
+        <div id="progress-track" class="progress-track" role="progressbar" aria-label="Weekly task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33">
+          <span id="progress-fill" class="progress-fill" style="width: 33%"></span>
+        </div>
+        <p id="progress-summary" class="progress-caption">1 of 3 tasks complete</p>
+      </section>
+    </section>
+
+    <section class="workspace-card" aria-labelledby="tasks-heading">
+      <header class="list-header">
+        <div>
+          <p class="eyebrow">YOUR WORKSPACE</p>
+          <h2 id="tasks-heading">My Study Tasks</h2>
+        </div>
+        <span id="task-count" class="task-count">3 tasks</span>
+      </header>
+
+      <form id="task-form" class="input-section">
+        <div class="input-group task-input-group">
+          <label for="task-input">Add a new task</label>
+          <input type="text" id="task-input" placeholder="Enter a new study task (e.g., Read Chapter 5)...">
+        </div>
+        <div class="input-group date-input-group">
+          <label for="due-date">Due date</label>
+          <input type="date" id="due-date">
+        </div>
+        <button type="submit" id="add-btn">+ Add Task</button>
+      </form>
+
+      <p id="status-message" class="status-message" aria-live="polite"></p>
+
+      <div class="task-controls">
+        <div class="filter-tabs" role="group" aria-label="Filter tasks">
+          <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-button" data-filter="pending" aria-pressed="false">Pending</button>
+          <button type="button" class="filter-button" data-filter="completed" aria-pressed="false">Completed</button>
+        </div>
+        <button type="button" id="clear-completed" class="clear-button">Clear completed</button>
+      </div>
+
+      <ul id="task-list" class="task-list">
+        <li class="task-item" tabindex="0" role="button" aria-pressed="false">
+          <div class="task-info"><span class="checkbox" aria-hidden="true"></span><span class="task-title">Complete Software Project Lab Report 2</span></div>
+          <span class="badge badge-pending">Pending</span>
+        </li>
+        <li class="task-item" tabindex="0" role="button" aria-pressed="false">
+          <div class="task-info"><span class="checkbox" aria-hidden="true"></span><span class="task-title">Prepare Database Normalization Presentation</span></div>
+          <span class="badge badge-pending">Pending</span>
+        </li>
+        <li class="task-item completed" tabindex="0" role="button" aria-pressed="true">
+          <div class="task-info"><span class="checkbox checked" aria-hidden="true">&#10003;</span><span class="task-title">Submit Algorithm Design Assignment 1</span></div>
+          <span class="badge badge-completed">Completed</span>
+        </li>
+      </ul>
+      <p id="empty-state" class="empty-state" hidden>No tasks match this filter.</p>
+    </section>
+
+    <aside class="tip-card">
+      <span class="tip-icon" aria-hidden="true">&#10022;</span>
+      <div>
+        <h2>Small steps add up</h2>
+        <p>Break large assignments into smaller tasks to make progress feel easier.</p>
+      </div>
+    </aside>
+    <footer class="page-footer">Built for focused study sessions · Responsive on every screen</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
